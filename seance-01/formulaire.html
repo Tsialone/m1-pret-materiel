@@ -3,48 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
     <title>Équipements | Prêt de matériel</title>
 </head>
-<body>
-<nav>
-    <h1>Prêt de matériel</h1>
-    <div>
-        <a href="index.html">Accueil</a>
-        <a href="liste.html">Équipements</a>
-        <a href="formulaire.html">Nouveau prêt</a>
+<body  class="d-flex flex-column min-vh-100">
+<nav class="navbar  navbar-expand-lg row row-cols-2 bg-dark bg-opacity-10">
+    <div class="col d-flex align-items-center">
+        <a class="navbar-brand text-muted" href="#"><h1>Prêt de matériel</h1></a>
     </div>
+    <div class="d-lg-none row me-1 container-fluid">
+        <button
+                class="navbar-toggler w-auto ms-auto"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarToggleExternalContent"
+                aria-expanded="false"
+                aria-controls="navbarToggleExternalContent"
+                aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+    <div class="navbar-collapse collapse" id="navbarToggleExternalContent">
+        <ul class="navbar-nav ms-auto text-center     text-white">
+            <li class="nav-item">
+                <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="liste.html">Équipements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+            </li>
+        </ul>
+    </div>
+
+
 </nav>
-<main>
-    <h2>Nouveau prêt</h2>
-    <form action="#" method="post">
 
-        <label for="emprunteur">Nom de l'emprunteur</label>
-        <input type="text" id="emprunteur" name="___" required>
+<main class="container">
+    <h2 class="h1 p-2">Nouveau prêt</h2>
+    <form action="#" method="post" class="">
+        <div class="form-group mb-3">
+            <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+            <input type="text" class="form-control" id="emprunteur" name="nom_emprunteur" required>
+        </div>
+        <div class="form-group mb-3">
+            <label class="form-label" for="email">E-mail</label>
+            <input class="form-control" type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group mb-3">
+            <label class="form-label" for="equipement">Équipement</label>
+            <select id="equipement" class="form-control" name="equipement">
+                <option value="VP-001">Vidéoprojecteur</option>
+                <option value="VP-002">PS5 PRO</option>
+                <option value="VP-004">RTX-5090</option>
+                <option value="VP-005">SAMSUNG TV</option>
+            </select>
+        </div>
+        <div class="row row-cols-md-2 mb-3">
+            <div class="form-group">
+                <label class="form-label" for="date_sortie">Date de sortie</label>
+                <input class="form-control" type="date" id="date_sortie" name="date_sortie" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="date_retour">Retour prévu</label>
+                <input class="form-control" type="date" id="date_retour" name="date_retour" required>
+            </div>
+        </div>
 
-        <label for="email">E-mail</label>
-        <input type="___" id="email" name="email" required>
-
-        <label for="equipement">Équipement</label>
-        <select id="equipement" name="equipement">
-            <option value="VP-001">Vidéoprojecteur</option>
-            <!-- compléter avec vos équipements -->
-        </select>
-
-        <label for="date_sortie">Date de sortie</label>
-        <input type="___" id="date_sortie" name="date_sortie" required>
-
-        <label for="date_retour">Retour prévu</label>
-        <input type="date" id="date_retour" name="date_retour" required>
-
-        <label for="remarques">Remarques</label>
-        <textarea id="remarques" name="remarques" rows="3"></textarea>
-
-        <button type="___">Enregistrer le prêt</button>
+        <div class="form-group mb-3">
+            <label class="form-label" for="remarques">Remarques</label>
+            <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn bg-success text-white">Enregistrer le prêt</button>
     </form>
 </main>
 
-<footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="blockquote-footer mt-auto text-center">
     <p>© 2026 ITUniversity</p>
 </footer>
 </body>
+
 </html>
