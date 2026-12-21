@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-| | |
-|---|---|
-| **Numéro ETU** | ETU003232 |
-| **Nom et prénom** | TSIALONINA Herin'Iavo Fitahiana|
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
+|                          |                                          |
+| ------------------------ | ---------------------------------------- |
+| **Numéro ETU**           | ETU003232                                |
+| **Nom et prénom**        | TSIALONINA Herin'Iavo Fitahiana          |
+| **Date**                 |                                          |
+| **Durée réelle**         |                                          |
+| **Dépôt public**         |                                          |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit**       |                                          |
 
 ---
 
@@ -16,13 +16,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
-| Formulaire HTML | ☐ | ☐ | ☐ | x |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | x | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | x |
-| Tests responsive | ☐ | ☐ | x | ☐ |
+| Compétence                        | 1   | 2   | 3   | 4   |
+| --------------------------------- | --- | --- | --- | --- |
+| Structure d'une page HTML         | ☐   | ☐   | ☐   | x   |
+| Formulaire HTML                   | ☐   | ☐   | ☐   | x   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | x   | ☐   |
+| Grille Bootstrap                  | ☐   | ☐   | ☐   | x   |
+| Tests responsive                  | ☐   | ☐   | x   | ☐   |
 
 ---
 
@@ -31,23 +31,33 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| ----- | ------ | ----------------- | --------------------- | ---------------- |
+|       | 1      |                   |                       |                  |
+|       | 2      |                   |                       |                  |
+|       | 3      |                   |                       |                  |
+|       | 4      |                   |                       |                  |
+|       | 5      |                   |                       |                  |
+|       | 6      |                   |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> *meta viewport :* 
+>
+> -Configurer la zone d'affichage par défaut selon les dimensions de l'appareil.
+>
+> **séparé thead et tbody* :* 
+>
+> -Visuellement, c'est satisfaisant.
+>
+> -Conventionnellement, les parties tête, corps et pied d'un tableau ne doivent imbriquer que tr (ligne) -> td (cellule).
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> *id :* Attribut d'identifiant unique d'une balise dans le document utilisé dans css pour ciblé une balise.
+>
+> *name :* Attribut nom d'une balise pour définir principalement un champ à remplir dans le document qui sera en suite geter lors d'un requette. 
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -86,8 +96,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 4. Erreurs et corrections
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| ------------------- | ------------- | ---------- | ---------------- |
+|                     |               |            |                  |
 
 ---
 
@@ -100,12 +110,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+| Critère                                   | Bootstrap | Tailwind |
+| ----------------------------------------- | --------- | -------- |
+| Nombre de classes sur la page liste       |           |          |
+| Lisibilité du HTML                        |           |          |
+| Rapidité pour obtenir un premier résultat |           |          |
+| Liberté de personnalisation               |           |          |
 
 ---
 
@@ -147,13 +157,13 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Compétence                        | 1   | 2   | 3   | 4   |
+| --------------------------------- | --- | --- | --- | --- |
+| Structure d'une page HTML         | ☐   | ☐   | ☐   | ☐   |
+| Formulaire HTML                   | ☐   | ☐   | ☐   | ☐   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☐   | ☐   |
+| Grille Bootstrap                  | ☐   | ☐   | ☐   | ☐   |
+| Tests responsive                  | ☐   | ☐   | ☐   | ☐   |
 
 ---
 
