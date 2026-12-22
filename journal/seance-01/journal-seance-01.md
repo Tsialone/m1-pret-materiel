@@ -155,11 +155,11 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : Utilisation d'`align` selon la direction de la grille (grid)
+- **Une notion encore floue** : null
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : null
+- **Part du travail assistée par l'IA** (estimation en %) : 30 % + journal
+- **Question à poser en début de séance 2** : null
 
 ### Niveau perçu après la séance
 
@@ -175,9 +175,9 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
