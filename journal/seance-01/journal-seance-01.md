@@ -57,7 +57,7 @@ Une ligne par étape, remplie pendant le travail.
 
 > *id :* Attribut d'identifiant unique d'une balise dans le document utilisé dans css pour ciblé une balise.
 >
-> *name :* Attribut nom d'une balise pour définir principalement un champ à remplir dans le document qui sera en suite geter lors d'un requette. 
+> *name :* Attribut nom d'une balise pour définir principalement un champ à remplir dans le document qui sera en suite geter lors d'un requette. **Servira pour PHP**
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
