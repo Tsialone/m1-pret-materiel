@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-|                          |                                          |
-| ------------------------ | ---------------------------------------- |
-| **Numéro ETU**           | ETU003232                                |
-| **Nom et prénom**        | TSIALONINA Herin'Iavo Fitahiana          |
-| **Date**                 |                                          |
-| **Durée réelle**         |                                          |
-| **Dépôt public**         |                                          |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit**       |                                          |
+|                          |                                                  |
+| ------------------------ | ------------------------------------------------ |
+| **Numéro ETU**           | ETU003232                                        |
+| **Nom et prénom**        | TSIALONINA Herin'Iavo Fitahiana                  |
+| **Date**                 | 22/12/2026                                       |
+| **Durée réelle**         | 3h                                               |
+| **Dépôt public**         | https://github.com/Tsialone/m1-pret-materiel.git |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`         |
+| **Dernier commit**       |                                                  |
 
 ---
 
@@ -30,14 +30,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ----------------- | --------------------- | ---------------- |
-|       | 1      |                   |                       |                  |
-|       | 2      |                   |                       |                  |
-|       | 3      |                   |                       |                  |
-|       | 4      |                   |                       |                  |
-|       | 5      |                   |                       |                  |
-|       | 6      |                   |                       |                  |
+| Heure | Partie | Actions réalisées                        | Difficulté rencontrée                   | Solution trouvée                                      |
+| ----- | ------ | ---------------------------------------- | --------------------------------------- | ----------------------------------------------------- |
+| 0h05  | 1      | Création du squelette de la page formulaire | Utilisation de `<div>` au lieu de `<main>` | Documentation sur les balises `<div>`, `<main>` et `<footer>` |
+| 0h10  | 2      | Création des champs de la page formulaire | Sans                                    | Sans                                                  |
+| 0h15  | 3      | Intégration de Bootstrap dans la page formulaire | Responsivité de la navbar en adaptant le menu hamburger selon l'écran | Utilisation de `d-lg-none` sur le bouton et `navbar-expand-lg` pour les écrans larges |
+| 0h20  | 4      | Vérification de la responsivité                 | La navbar ne prend pas la largeur maximale                            | Position fixed, `w-100`                                                                 |
+| 0h04  | 5      | Création de la page détail                      | Utilisation de card et responsivité                                   | Utilisation de `card`, `card-body` et `w-100`                                           |
+| 0h10  | 6      | Ajout du bouton soleil et du dark mode          | Emplacement du bouton qui ne doit pas changer selon la taille de l'écran | Placer le bouton en premier rang après le titre de la navbar                            |
 
 ### Questions posées par le TP
 
@@ -61,7 +61,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : à partir de x979 < lg, et la classe qui commande ce seuil est `nav-expand-lg`.
 
 ---
 
@@ -71,21 +71,21 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
+- **Partie / niveau** : 3 / 1
+- **Essai seul avant le prompt** (durée, résultat) : 12 min, je ne savais pas quelle classe ne doit pas être avec laquelle et les résultats que j'attendais ne convenaient pas.
+- **Prompt envoyé** : comment utiliser collapse plus nav-expand-lg et un bouton pour collapse les menus
+- **Réponse retenue** (résumé) : Exemple de code
+- **Réponse rejetée ou modifiée**, avec la raison : Je n'ai pas copié tout le code, mais seulement les classes.
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** (une phrase, avec vos mots) : Il faut quand même essayer seul, mais lorsque cela fait perdre du temps, on doit se documenter pour comprendre quel effet a une classe avec une autre.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
+- **Partie / niveau** : 6 / 2
+- **Essai seul avant le prompt** : 10 min, le bouton soleil saccade dans la navbar
+- **Prompt envoyé** : comment fixer la position du bouton soleil
+- **Réponse retenue** : Donner un code, et j'ai copié le code
+- **Réponse rejetée ou modifiée** : Aucune, ça a bien marché
 - **Vérification effectuée** :
 - **Apprentissage** :
 
@@ -95,9 +95,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 4. Erreurs et corrections
 
-| Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-| ------------------- | ------------- | ---------- | ---------------- |
-|                     |               |            |                  |
+| Symptôme ou message                             | Cause trouvée                                                        | Correction                                                                                     | Comment l'éviter                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Positionner les boutons, `<p>`, `<b>`, etc.     | Même avec `justify` dans flex, ça ne marche pas                      | Utiliser `text-align`                                                                          | Savoir qu'on est dans un `<div>` et que le contenu est de type `<p>`, `<b>`, `<button>` |
+| `d-flex` avec centrage vertical qui ne marche pas | Mauvaise prise en compte de la direction du flex                     | Utiliser `align-items` selon la direction opposée et `justify-content` selon la direction égale | Savoir quand utiliser `d-grid`, `d-flex`, `flex-column` ou `row`                 |
 
 ---
 
@@ -123,27 +124,32 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> - `<p>` : paragraphe pour texte
+> - `<b>` : bold (gras)
+> - `<div>` : conteneur HTML pour mettre plusieurs conteneurs ou contenus
+> - `<footer>` : bas de page pour mettre la fin d'une page
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Cliquer sur le texte du label place automatiquement le curseur dans le champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> À ≥ 768 px (donc à 900 px), on applique 6 colonnes ; sinon (à 500 px), on ne met pas de colonne (pleine largeur).
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> - `container-fluid` : occupe 100 % de la largeur disponible.
+> - `container` : largeur fixe selon la taille de l'écran.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Bootstrap est toujours recommandé.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> - **Coût** : customisabilité, performance
+> - **Intérêt** : convention, rapidité, fiabilité
 
 ---
 
@@ -159,11 +165,11 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 | Compétence                        | 1   | 2   | 3   | 4   |
 | --------------------------------- | --- | --- | --- | --- |
-| Structure d'une page HTML         | ☐   | ☐   | ☐   | ☐   |
-| Formulaire HTML                   | ☐   | ☐   | ☐   | ☐   |
-| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☐   | ☐   |
-| Grille Bootstrap                  | ☐   | ☐   | ☐   | ☐   |
-| Tests responsive                  | ☐   | ☐   | ☐   | ☐   |
+| Structure d'une page HTML         | ☐   | ☐   | ☐   | x   |
+| Formulaire HTML                   | ☐   | ☐   | ☐   | x   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☐   | x   |
+| Grille Bootstrap                  | ☐   | ☐   | ☐   | x   |
+| Tests responsive                  | ☐   | ☐   | x   | ☐   |
 
 ---
 
