@@ -5,11 +5,11 @@
 | **Numéro ETU** | ETU003232 |
 | **Nom et prénom** | TSIALONINA Herin'Iavo Fitahiana |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h15 |
 | **Dépôt public** | https://github.com/Tsialone/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** | Linux (WSL2 — Ubuntu 26.04.1 LTS) / PHP 8.5.4 |
+| **Dernier commit** | modif journal seance 2 |
+| **Système et version de PHP** | Ubuntu 26 / PHP 8.6 |
 
 ---
 
