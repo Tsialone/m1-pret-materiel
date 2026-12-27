@@ -1,3 +1,22 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$q = $_GET['q'] ?? '';
+//$stringQuery = "SELECT * FROM equipements as eq WHERE eq.designation = $q OR eq.reference = $q ORDER BY eq.reference";
+$stringQuery = "SELECT * FROM equipements as eq WHERE eq.designation = :q OR eq.reference = :q OR :q = '' ORDER BY eq.reference";
+
+$stmt = $pdo->prepare($stringQuery);
+$query = $stmt->execute(['q' => $q]);
+
+$equipements = $stmt->fetchAll();
+echo $stringQuery;
+$badgesEtat = [
+        'Disponible' => 'bg-success',
+        'Prêté' => 'bg-warning',
+        'En panne' => 'bg-danger',
+];
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -52,7 +71,16 @@
 </nav>
 
 <main class="container w-100">
-    <h2 class="h1 p-2">Équipements</h2>
+    <div class="d-flex">
+        <h2 class="h1 p-2">Équipements</h2>
+        <form method="get" action="liste.php" class="ms-auto p-4">
+            <div class="form-group mb-3  d-flex gap-1">
+                <input type="text" class="form-control" placeholder="Rechercher" id="recherche" value="<?= $q ?>"
+                       name="q">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </div>
+        </form>
+    </div>
     <div class="table-responsive">
         <table class="table table-striped table-hover align-middle">
             <thead>
@@ -64,30 +92,21 @@
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td>VP-001</td>
-                <td>Vidéoprojecteur</td>
-                <td><span class="badge bg-success">Disponible</span></td>
-                <td><a href="detail.php?id=VP-001" class="btn border-primary">Voir</a></td>
-            </tr>
-            <tr>
-                <td>VP-002</td>
-                <td>PS5 PRO</td>
-                <td><span class="badge bg-danger">En panne</span></td>
-                <td><a href="detail.php?id=VP-002" class="btn border-primary">Voir</a></td>
-            </tr>
-            <tr>
-                <td>VP-003</td>
-                <td>RTX-5090</td>
-                <td><span class="badge bg-danger">En panne</span></td>
-                <td><a href="detail.php?id=VP-003" class="btn border-primary">Voir</a></td>
-            </tr>
-            <tr>
-                <td>VP-004</td>
-                <td>SAMSUNG TV</td>
-                <td><span class="badge bg-warning">Prêté</span></td>
-                <td><a href="detail.php?id=VP-004" class="btn border-primary">Voir</a></td>
-            </tr>
+            <?php if (empty($equipements)): ?>
+                <tr>
+                    <td colspan="4" class="text-center">Aucun équipement</td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($equipements as $eq): ?>
+                    <?php $badgeClass = $badgesEtat[$eq['etat']] ?? 'bg-secondary'; ?>
+                    <tr>
+                        <td><?= e($eq['reference']) ?></td>
+                        <td><?= e($eq['designation']) ?></td>
+                        <td><span class="badge <?= e($badgeClass) ?>"><?= e($eq['etat']) ?></span></td>
+                        <td><a href="detail.php?id=<?= (int)$eq['id'] ?>" class="btn border-primary">Voir</a></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
             </tbody>
         </table>
     </div>
