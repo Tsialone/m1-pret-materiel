@@ -1,11 +1,11 @@
-<!doctype html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pret-Matériels</title>
-</head>
-<body>
+<?php
+$titre = 'Accueil';
+$pageActive = 'index';
+require __DIR__ . '/inc/header.php';
+?>
 
-</body>
-</html>
+<main class="container">
+    <h2 class="h1 p-2">Bienvenue</h2>
+</main>
+
+<?php require __DIR__ . '/inc/footer.php'; ?>

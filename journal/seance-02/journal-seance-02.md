@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 0h10 | 4 | Création de la page détail d'un équipement (`detail.php`) : lecture de l'id en GET, historique des prêts, gestion 404, bouton « Emprunter » conditionnel et redirection depuis `formulaire.php` | Gérer proprement le cas d'un identifiant invalide ou inexistant sans afficher d'erreur PHP | Cast en `(int)`, vérification de l'existence en base avant d'afficher et appel à `http_response_code(404)` |
 | 0h15 | 5 | Factorisation prévue de l'en-tête, de la navigation et du pied de page communs (~60 lignes identiques par page) dans `inc/header.php` et `inc/footer.php` | Gérer un titre de page et un lien de navigation actif différents selon chaque page sans dupliquer le HTML | Définir des variables (`$titre`, `$pageActive`) avant d'inclure les fichiers communs avec `require` |
 | 0h50 | 6 | Expérience A (30 min) : injection SQL sur `liste.php` via concaténation brute (`WHERE eq.designation = $q`) testée avec `' ' OR 1=1`, puis correction (`prepare`/`execute`). Expérience B (20 min) : faille XSS sur `detail.php` en retirant l'échappement du nom de l'emprunteur (`<script>alert('XSS')</script>`), puis remise de `e()` | Comprendre la différence entre interprétation SQL côté serveur (injection SQL) et interprétation HTML/JS côté navigateur (XSS) | `prepare`/`execute(['q' => $q])` contre l'injection SQL, et fonction `e()` (`htmlspecialchars`) contre le XSS |
-| | 7 | | | |
+| 0h10 | 7 | Défi B (recherche complète) : ajout du filtre par état (`status`) combiné avec la recherche texte dans `liste.php` via une requête préparée | Bien gérer la priorité des opérateurs logiques `AND` et `OR` lorsque l'un des champs est vide (`''`) | Encadrer chaque groupe de conditions `OR` entre parenthèses : `((eq.designation = :q OR eq.reference = :q OR :q = '') AND (eq.etat = :status OR :status = ''))` |
 
 ### Questions posées par le TP
 
@@ -166,10 +166,16 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : **B. Recherche complète** (désignation/référence et état combinables, requête préparée)
+- **Démarche suivie** : ajout d'un champ `<select name="status">` dans le formulaire GET de `liste.php` (généré à partir de `$badgesEtat`), récupération de `$q` et `$status`, puis combinaison des filtres dans une seule requête SQL préparée avec gestion des valeurs vides (`:q = ''` et `:status = ''`) :
+  ```sql
+  SELECT * FROM equipements as eq
+  WHERE ((eq.designation = :q OR eq.reference = :q OR :q = '') AND (eq.etat = :status OR :status = ''))
+  ORDER BY eq.reference
+  ```
+  Les parenthèses sont essentielles car en SQL `AND` a priorité sur `OR`.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : les deux filtres fonctionnent indépendamment (quand l'un est vide) et ensemble (ex. recherche texte + état spécifique), sans faille d'injection SQL.
+- **Limites constatées** : recherche exacte (`=`) plutôt que partielle (`LIKE`), et la valeur `$q` dans l'attribut `value` du champ de recherche gagnerait à être échappée avec `e($q)`.
 
 ---
 
@@ -177,59 +183,62 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> - **GET** : les données de la requête sont visibles dans l'URL.
+> - **POST** : les données sont invisibles (elles passent dans le corps de la requête).
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour éviter l'injection SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Il convertit les caractères HTML en texte brut (chaîne littérale) afin d'éviter les failles XSS.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Parce que si l'on reste sur la page, un rafraîchissement (F5) ré-exécuterait la requête POST.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> - **`require`** : le fichier est indispensable ; s'il est absent, il provoque une erreur fatale qui bloque le site.
+> - **`include`** : si le fichier est absent, cela affiche un avertissement mais ne bloque pas l'exécution de la page.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> 1. La logique (PHP/SQL) est mélangée dans la page au lieu d'être séparée du fichier `.php`.
+> 2. Il faudrait utiliser un `layout.php` pour injecter un template commun plutôt que de répéter la structure dans chaque page.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : XSS et injection SQL
+- **Une notion encore floue** : sans
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : sans
+- **Part du travail assistée par l'IA** (estimation en %) : 30 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. sans
+  2. sans
+  3. sans
+- **Question à poser en début de séance 3** : sans
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | x |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | x |
+| Requêtes préparées | ☐ | ☐ | ☐ | x |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | x |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
