@@ -132,23 +132,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 6 / niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** (durée, résultat) : ~10 min d'essai sur la recherche dans `liste.php` ; confusion entre la valeur de retour de `prepare()` (`PDOStatement`) et celle de `execute()` (`bool`)
+- **Prompt envoyé** : « Quelles sont les fonctions PDO utiles pour une requête préparée et quels sont les types de retour de `prepare()` et `execute()` ? »
+- **Réponse retenue** (résumé) : `prepare()` retourne un objet `PDOStatement` (ou `false` en cas d'échec) ; `execute()` retourne un booléen (`true`/`false`), et c'est sur le `PDOStatement` qu'on appelle ensuite `fetch()` ou `fetchAll()` pour récupérer les lignes.
+- **Réponse rejetée ou modifiée**, avec la raison : aucun code complet généré/copié ; j'ai uniquement adapté ma requête préparée dans `liste.php` avec le paramètre nommé `:q`.
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture de `liste.php` et test dans le navigateur avec une recherche normale et `' ' OR 1=1`.
+- **Apprentissage** (une phrase, avec vos mots) : on ne récupère pas les résultats depuis le retour de `execute()` (qui est un booléen), mais en appelant `fetch()` / `fetchAll()` sur l'objet `PDOStatement` retourné par `prepare()`.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Toutes les parties (mise en forme du journal) / niveau 3 (défi)
+- **Essai seul avant le prompt** : rédaction de mes propres notes, durées, observations et tests tout au long de la séance
+- **Prompt envoyé** : demande de structuration et de rédaction des sections du journal de séance (parties 4, 5, 6 et expériences A/B) à partir de mes réponses et du code existant
+- **Réponse retenue** : reformulation claire et structurée des étapes, des expériences de sécurité (avec extraits de code exacts issus de `liste.php` et `detail.php`) et des réponses aux questions
+- **Réponse rejetée ou modifiée** : vérification et ajustement de l'expérience A pour bien faire apparaître le test exact avec `WHERE eq.designation = $q` et `' ' OR 1=1`
+- **Vérification effectuée** : relecture complète de `journal-seance-02.md` et comparaison avec le code source de `seance-02/`
+- **Apprentissage** : l'IA est utile pour structurer et clarifier un compte rendu technique, à condition de toujours vérifier que chaque détail correspond exactement au code et aux tests réellement effectués.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

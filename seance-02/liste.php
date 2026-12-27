@@ -2,12 +2,20 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$q = $_GET['q'] ?? '';
+$q = trim($_GET['q'] ?? '') ;
+$status = $_GET['status'] ?? '';
 //$stringQuery = "SELECT * FROM equipements as eq WHERE eq.designation = $q OR eq.reference = $q ORDER BY eq.reference";
-$stringQuery = "SELECT * FROM equipements as eq WHERE eq.designation = :q OR eq.reference = :q OR :q = '' ORDER BY eq.reference";
+$stringQuery =
+        "SELECT * FROM equipements as eq 
+         WHERE  
+        ( ( eq.designation = :q OR eq.reference = :q OR :q = '') AND   ( eq.etat = :status OR :status = '')    )
+         ORDER BY eq.reference";
 
 $stmt = $pdo->prepare($stringQuery);
-$query = $stmt->execute(['q' => $q]);
+$query = $stmt->execute([
+        'q' => $q,
+        'status' => $status
+]);
 
 $equipements = $stmt->fetchAll();
 echo $stringQuery;
@@ -77,6 +85,12 @@ $badgesEtat = [
             <div class="form-group mb-3  d-flex gap-1">
                 <input type="text" class="form-control" placeholder="Rechercher" id="recherche" value="<?= $q ?>"
                        name="q">
+                <select class="form-select"  name="status">
+                    <option value="" >Tout les états</option>
+                    <?php foreach ($badgesEtat as $key => $value) { ?>
+                        <option  <?= $key == $status ? 'selected' : '' ?> value="<?= $key ?>"><?= $key ?></option>
+                    <?php } ?>
+                </select>
                 <button type="submit" class="btn btn-primary">Rechercher</button>
             </div>
         </form>

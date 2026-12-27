@@ -119,7 +119,7 @@ $badgesEtat = [
                     <ul class="mb-0">
                         <?php foreach ($prets as $pret): ?>
                             <li>
-                                <b><?= $pret['emprunteur'] ?></b> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+                                <b><?= e($pret['emprunteur']) ?></b> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
                                 <?php if (!empty($pret['date_retour_effective'])): ?>
                                     <span class="text-success">(retourné le <?= e($pret['date_retour_effective']) ?>)</span>
                                 <?php else: ?>
