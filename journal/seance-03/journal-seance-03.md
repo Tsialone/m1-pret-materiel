@@ -98,10 +98,10 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite` → HTTP `200`, le navigateur télécharge directement le fichier `pret.sqlite` (et rien d'autre ne change côté page).
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : pour `/templates/layout.php` → *« Ce site est inaccessible — localhost n'autorise pas la connexion. »* (serveur arrêté au moment du test). `/src/db.php` et `/data/pret.sqlite` à re-tester serveur démarré (attendu : HTTP `404`).
+- **Explication du risque** : si la base est placée dans `public/`, n'importe quel visiteur peut télécharger l'intégralité des données (e-mails, emprunteurs, historique, etc.) en tapant simplement son URL.
+- **Règle d'architecture retenue** : ne jamais placer la base de données, la configuration, les mots de passe ou le code interne (`src/`, `templates/`, `data/`) dans `public/`. Seuls le point d'entrée unique (`index.php`) et les assets publics (CSS, JS, images) doivent s'y trouver.
 
 ---
 
@@ -111,23 +111,43 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 1 / niveau 1 (guidé)
+- **Essai seul avant le prompt (durée, résultat)** : ~10 min sur `chemin_courant()` et `src/db.php`
+- **Prompt envoyé** : questions sur le rôle de `rtrim`/`ltrim` pour normaliser les chemins URL et sur la façon de ne pas rouvrir une connexion PDO déjà ouverte
+- **Réponse retenue (résumé)** : `rtrim($chemin, '/')` supprime les `/` en fin de chemin (contrairement à `ltrim` qui agit au début), et une variable/propriété `static` permet de réutiliser la même instance `PDO` pendant toute la requête.
+- **Réponse rejetée ou modifiée, avec la raison** : adaptation directe dans mes fonctions `chemin_courant()` et `Db::connecter()`.
+- **Vérification effectuée (documentation, test, relecture du code)** : test sur `/equipements` et `/equipements/`.
+- **Apprentissage (une phrase, avec vos mots)** : normaliser le chemin avec `rtrim` évite de dupliquer les routes, et réutiliser la connexion PDO évite d'ouvrir plusieurs connexions inutiles par requête.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : ~15 min sur le routeur (`src/router.php`) ; difficulté à comprendre comment extraire les paramètres d'une route avec les regex
+- **Prompt envoyé** : explication de `preg_match`, `array_shift` (et `array_merge`) et quand les utiliser dans un routeur
+- **Réponse retenue (résumé)** : `preg_match` teste si le chemin correspond au motif regex et remplit `$matches` ; `array_shift` retire le premier élément de `$matches` (la chaîne complète) pour ne garder que les groupes capturés à passer à `$action(...)`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucun fichier généré en entier, j'ai intégré moi-même la logique dans `repartir()`.
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `src/router.php` et tests des routes de la partie 4.
+- **Apprentissage (une phrase, avec vos mots)** : dans un routeur, `preg_match` détecte la route et capture les paramètres, puis `array_shift` enlève la correspondance globale avant d'appeler l'action avec `...`.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3 / niveau 2 (semi-guidé)
+- **Essai seul avant le prompt (durée, résultat)** : mise en place des routes avec regex pour `id`, des vues `accueil.php` et `erreur.php`, et constat que Bootstrap ne se chargeait pas sur `/prets/nouveau`
+- **Prompt envoyé** : aide sur la regex d'`id` dans `routes.php`, diagnostic de l'absence de Bootstrap sur `templates/formulaire.php` et simplification des vues `erreur.php` et `accueil.php`
+- **Réponse retenue (résumé)** : explication que les chemins CSS relatifs `./css/` échouent sur les routes imbriquées (`/prets/nouveau` demande `/prets/css/...` → il faut `/css/...`), et version simple sans cadre pour `erreur.php` et `accueil.php`.
+- **Réponse rejetée ou modifiée, avec la raison** : demande explicite de ne pas toucher au code pour le diagnostic Bootstrap, et simplification d'`erreur.php` (sans carte ni badge).
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `inc/header.php`, `templates/erreur.php` et `templates/accueil.php`.
+- **Apprentissage (une phrase, avec vos mots)** : avec un point d'entrée unique et des URL imbriquées, les liens vers les fichiers CSS/JS doivent être absolus depuis la racine (`/css/...`).
+
+### Échange n° 4
+
+- **Partie / niveau** : Toutes parties (rédaction du journal) / niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : notes, observations, durées et résultats de tests pris tout au long de la séance
+- **Prompt envoyé** : mise en forme et rédaction du journal `journal-seance-03.md` à partir de mes réponses et création de l'arborescence vide `seance-03/`
+- **Réponse retenue (résumé)** : création de la structure `seance-03/` (sans écraser les fichiers existants) et structuration du journal (en-tête, étapes 1–3, réponses aux questions, tests du routeur, expérience partie 5).
+- **Réponse rejetée ou modifiée, avec la raison** : ajustement fidèle de mes réponses de la partie 2 (permutation des points 404/405 et conversion en entier).
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture complète de `journal-seance-03.md`.
+- **Apprentissage (une phrase, avec vos mots)** : l'IA fait gagner du temps pour structurer le journal et clarifier des notions ponctuelles, tout en gardant la maîtrise du code et des vérifications.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -139,7 +159,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Bootstrap et `style.css` non appliqués sur `/prets/nouveau` (`templates/formulaire.php`) | Chemins CSS relatifs (`./css/bootstrap.min.css` et `./css/style.css`) dans `inc/header.php` : sur une route imbriquée, le navigateur demande `/prets/css/...` | Remplacer `./css/` par un chemin absolu depuis la racine `/css/` dans `inc/header.php` | Toujours utiliser des chemins absolus (`/css/...`, `/js/...`) avec un point d'entrée unique et des URL réécrites |
+| `Ce site est inaccessible — localhost n'autorise pas la connexion.` (`/templates/layout.php`) | Serveur intégré PHP arrêté au moment du test | Relancer `php -S localhost:8000 -t public` depuis `seance-03/` | Vérifier que le serveur local tourne dans le terminal avant de tester les routes |
+| Confusion `403` / `405` lors des tests du routeur (`GET /prets/3/retour`) | Code HTTP retourné différent de la norme attendue pour une méthode non autorisée (`403 Forbidden` au lieu de `405 Method Not Allowed`) | Identifier le bon code HTTP selon le cas (`405` = méthode non autorisée, `403` = accès interdit, `404` = introuvable) | Vérifier les codes de statut HTTP standards lors de la conception du routeur |
 
 ---
 
