@@ -167,10 +167,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : **B** (messages flash en session)
+- **Démarche suivie** : création d'une fonction dans `src/helpers.php` permettant de créer un message flash avec son type (`erreur` ou `success`), appelée dans `src/actions.php`. Création d'une seconde fonction qui intercepte/récupère le message depuis la session (`$_SESSION`), utilisée dans `templates/layout.php` pour l'afficher.
+- **Résultat** (captures dans `journal/seance-03/captures/`) : les messages de succès ou d'erreur sont bien transmis d'une action à la page suivante via la session et affichés dans le gabarit commun (`layout.php`).
+- **Limites constatées** : lecture de la session effectuée à chaque rafraîchissement de page.
 
 ---
 
@@ -178,51 +178,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Un seul fichier (`public/index.php`) reçoit toutes les requêtes. Cela résout le problème de la séance 2 où chaque fichier `.php` était lu et accessible directement depuis le navigateur, ce qui n'est pas sécurisé.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour la sécurité (ne pas exposer le code interne ni la base de données) et par convention.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Il contient les données (URI) d'une requête HTTP. *(Méthode d'isolation du chemin : à préciser si souhaité, ex. `parse_url(..., PHP_URL_PATH)`.)*
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> `404` = *Not Found* (introuvable), `405` = *Forbidden* (non autorisé).
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` initialise la mémoire tampon pour capturer les données HTML générées, et `ob_get_clean()` récupère ces données HTML dans une variable tout en nettoyant le tampon.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> 1. Code difficile à déboguer.
+> 2. Trop de code non isolé pour chaque métier ou fonction.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le point d'entrée unique (`public/index.php`), le routage par regex et l'intérêt de `ob_start()` / `ob_get_clean()` pour injecter une vue dans un `layout.php`.
+- **Une notion encore floue** : la distinction exacte entre certains codes d'erreur HTTP (`403`, `405`, `409`) et la gestion fine des sessions pour les messages flash.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune bloquante, à relire le chaînage `preg_match` / `array_shift` dans `src/router.php` pour bien le mémoriser.
+- **Part du travail assistée par l'IA** (estimation en %) : 30 %
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Les requêtes SQL sont encore écrites directement dans `src/actions.php` au lieu d'être isolées dans des fonctions/classes dédiées.
+  2. Beaucoup de fonctions globales (`helpers.php`, `router.php`, `actions.php`), ce qui rend le débogage et l'évolution plus difficiles.
+  3. Les codes HTTP et certains cas limites (ex. `403` vs `405`, validation centralisée) restent à harmoniser.
+- **Question à poser en début de séance 4** : quelle est la meilleure façon de séparer la logique métier et les requêtes SQL de `actions.php` sans trop compliquer l'architecture ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | x |
+| Écrire une expression régulière simple | ☐ | ☐ | ☐ | x |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | x |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | x |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | x |
 
 ---
 

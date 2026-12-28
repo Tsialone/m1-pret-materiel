@@ -176,7 +176,7 @@ function action_enregistrer()
                 $pdo->commit();
                 flash_message('Votre demande de prêt a bien été enregistrée !', 'success');
 
-                rediriger('action_detail.php?id=' . $equipement_id);
+                rediriger('/equipements/' . $equipement_id);
                 exit;
             } catch (PDOException $e) {
                 $pdo->rollBack();
