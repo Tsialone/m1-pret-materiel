@@ -1,14 +1,5 @@
 <?php
-function erreur($code , $message)
-{
-    http_response_code($code);
-    header('Content-Type: application/json; charset=utf-8');
-    echo json_encode([
-        'message' => $message
-    ]);
-    exit;
-
-}
+require_once 'helpers.php';
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;

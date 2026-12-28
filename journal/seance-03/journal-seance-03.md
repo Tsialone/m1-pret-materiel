@@ -36,8 +36,8 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 1.1 | 1 | Observation de la requête HTTP dans `public/index.php` (`REQUEST_METHOD`, `REQUEST_URI`, `parse_url`, `QUERY_STRING`) sur `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` | Sans | Sans |
-| | 2 | | | |
+| 0h25 | 1 | Observation de la requête HTTP dans `public/index.php` (`REQUEST_METHOD`, `REQUEST_URI`, `parse_url`, `QUERY_STRING`) sur `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` | Sans | Sans |
+| 0h40 | 2 | Filtrage des routes selon la méthode et le chemin de la requête HTTP, et gestion des erreurs HTTP 404 et 405 | Comprendre le filtrage avec `array_merge` et `preg_match` | Demande d'explication à Gemini sur le rôle et les cas d'utilisation de ces fonctions |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -55,10 +55,18 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+> - **Avant / après `rtrim`** : `rtrim` enlève les `/` à droite du chemin :
+>   - `/equipements` → `/equipements`
+>   - `/equipements/` → `/equipements`
+>   (Avant `rtrim`, les deux chemins étaient différents et une route `/equipements` ne correspondait pas à `/equipements/`.)
+> - **Pourquoi `public/` comme racine** : pour une meilleure organisation du code (c'est aussi la norme), et surtout pour la sécurité : seuls les fichiers destinés à être publics sont exposés au navigateur, ce qui évite d'exposer le code interne (`src/`, `templates/`, configuration, base de données).
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+> - **Opérateur `...` dans `$action(...)`** : `$action` contient le nom de la fonction à appeler, et `...` déplie (spread) les éléments du tableau pour les passer comme arguments individuels à la fonction.
+> - **Distinguer 404 et 405** : `404` = *Error Not Found* (introuvable), `405` = *Forbidden* (non autorisé).
+> - **Convertir les paramètres en entiers** : parce que le navigateur lit cette réponse dans l'en-tête HTTP.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
