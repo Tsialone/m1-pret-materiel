@@ -31,7 +31,9 @@ function chemin_courant(): string
 
 function erreur($code, $message)
 {
+    http_response_code($code);
     vue('erreur', ['code' => $code, 'message' => $message]);
+    exit;
 }
 
 // Échappe un texte avant affichage dans une page HTML

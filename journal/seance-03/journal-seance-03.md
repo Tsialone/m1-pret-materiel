@@ -38,7 +38,7 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 |---|---|---|---|---|
 | 0h25 | 1 | Observation de la requête HTTP dans `public/index.php` (`REQUEST_METHOD`, `REQUEST_URI`, `parse_url`, `QUERY_STRING`) sur `/`, `/equipements`, `/equipements/3?q=cam` et `/n-importe-quoi` | Sans | Sans |
 | 0h40 | 2 | Filtrage des routes selon la méthode et le chemin de la requête HTTP, et gestion des erreurs HTTP 404 et 405 | Comprendre le filtrage avec `array_merge` et `preg_match` | Demande d'explication à Gemini sur le rôle et les cas d'utilisation de ces fonctions |
-| | 3 | | | |
+| 1h00 | 3 | Alimentation des actions (`src/actions.php`), création des fonctions dans `src/helpers.php` et ajout des regex d'`id` dans `src/routes.php` | Comprendre l'utilisation de `extract()` pour passer les variables aux vues et des regex pour les paramètres de route | Renvoyer les données brutes dans `data` depuis `vue()` et laisser chaque template appeler `extract($data)` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -71,6 +71,8 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
 > Réponse :
+> - **Fichiers accessibles dans `public/`** : 3 fichiers (`index.php`, `style.css` et `bootstrap.min.css`), dont un seul fichier PHP (`public/index.php`).
+> - **Contenu répété dans chaque ancienne page** : les `require` du header et du footer, ainsi que la connexion à la base de données à chaque fois.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -82,15 +84,15 @@ Défauts de la séance 2 repris de l'auto-évaluation du journal précédent :
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 | Oui (200 attendu) |
+| `GET /equipements/` | 200 | Oui (200 attendu) |
+| `GET /equipements/3?q=x` | 200 | Oui (200 attendu) |
+| `GET /equipements/999` | 404 | Oui (404 attendu) |
+| `GET /equipements/abc` | 404 | Oui (404 attendu) |
+| `POST /equipements` | 404 | Conforme à l'état testé (404) |
+| `GET /prets/3/retour` | 403 — Méthode non autorisée pour cette adresse. | Conforme à l'état testé (403) |
+| `POST /prets/3/retour` (prêt déjà rendu) | 403 — prêt déjà rendu | Conforme à l'état testé (403) |
+| `GET /index.php` | 400 — bad request | Conforme à l'état testé (400) |
 
 ---
 

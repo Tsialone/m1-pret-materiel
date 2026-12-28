@@ -35,8 +35,8 @@ if (isset($data)) {
                     <a href="/prets/nouveau?equipement=<?= (int)$equipement['id'] ?>" class="btn btn-success ms-auto">Emprunter</a>
                 <?php endif; ?>
                 <?php if ($equipement['etat'] === 'Prêté'): ?>
-                <form  method="post"  action="/prets/<?= (int)$equipement['id'] ?>/retour"  >
-                    <button class="btn btn-primary ms-auto" type="submit" >Retourner</button>
+                <form  method="post"  action="/prets/<?= $last_pret_id ?>/retour"  >
+                    <button class="btn btn-primary ms-auto" type="submit" >Retourner </button>
                 </form>
                 <?php endif; ?>
             </div>

@@ -58,7 +58,7 @@ function action_detail($id)
     }
 
     if (!$equipement) {
-        erreur (404 , "Équipement introuvable");
+        erreur(404, "Équipement introuvable");
     }
     $badgesEtat = [
         'Disponible' => 'bg-success',
@@ -70,6 +70,7 @@ function action_detail($id)
     vue('detail', [
         'equipement' => $equipement,
         'prets' => $prets,
+        'last_pret_id' => empty($prets) ? null : $prets[0]['id'],
         'badgesEtat' => $badgesEtat,
         'pageActive' => $pageActive,
     ], $titre);
@@ -173,7 +174,7 @@ function action_enregistrer()
                 $stmt->execute([$equipement_id]);
 
                 $pdo->commit();
-//                rediriger('action_detail.php?id=' . $equipement_id);
+                rediriger('action_detail.php?id=' . $equipement_id);
                 exit;
             } catch (PDOException $e) {
                 $pdo->rollBack();
@@ -181,28 +182,35 @@ function action_enregistrer()
             }
         }
     }
-//    $equipements = $pdo->query("SELECT id, reference, designation FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
-//    $titre = 'Nouveau prêt';
-//    $pageActive = 'formulaire';
-    rediriger('/equipements/' . $equipement_id);
-
 }
 
 function action_retour($id)
 {
     $pdo = Db::connecter();
-    if ($id > 0) {
-        $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
-        $stmt->execute([$id]);
-        $equipement = $stmt->fetch();
-
-        if ($equipement) {
-            $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ?");
+    try {
+        $pdo->beginTransaction();
+        if ($id > 0) {
+            $stmt = $pdo->prepare('SELECT * FROM prets WHERE id = ?');
             $stmt->execute([$id]);
-            rediriger ('/equipements/' . $id);
+            $pret = $stmt->fetch();
+//        var_dump($pret);
+            if ($pret  ) {
+                if ($pret['date_retour_effective'] !== null) erreur (403,"Prêt deja rendu");
+                $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ?");
+                $stmt->execute([$pret['equipement_id']]);
+                $stmt = $pdo->prepare("UPDATE prets SET date_retour_effective = datetime('now', 'localtime') WHERE id = ?");
+                $stmt->execute([$id]);
+//                var_dump($pret);
+                $pdo->commit();
+                rediriger('/equipements/' . $pret['equipement_id']);
+            } else {
+                erreur(404, "Prêts introuvable.");
+            }
         }
-        else {
-            erreur (404 , "Équipement introuvable.");
-        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        $erreurs[] = "Erreur lors de l'enregistrement du retour.";
+        erreur(500  , $e->getMessage());
     }
+
 }
