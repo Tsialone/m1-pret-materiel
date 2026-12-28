@@ -174,11 +174,14 @@ function action_enregistrer()
                 $stmt->execute([$equipement_id]);
 
                 $pdo->commit();
+                flash_message('Votre demande de prêt a bien été enregistrée !', 'success');
+
                 rediriger('action_detail.php?id=' . $equipement_id);
                 exit;
             } catch (PDOException $e) {
                 $pdo->rollBack();
                 $erreurs[] = "Erreur lors de l'enregistrement du prêt.";
+                flash_message('Votre demande de prêt n\'a pas pu être enregistrée.', 'error');
             }
         }
     }
@@ -194,8 +197,8 @@ function action_retour($id)
             $stmt->execute([$id]);
             $pret = $stmt->fetch();
 //        var_dump($pret);
-            if ($pret  ) {
-                if ($pret['date_retour_effective'] !== null) erreur (403,"Prêt deja rendu");
+            if ($pret) {
+                if ($pret['date_retour_effective'] !== null) erreur(403, "Prêt deja rendu");
                 $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ?");
                 $stmt->execute([$pret['equipement_id']]);
                 $stmt = $pdo->prepare("UPDATE prets SET date_retour_effective = datetime('now', 'localtime') WHERE id = ?");
@@ -210,7 +213,7 @@ function action_retour($id)
     } catch (Exception $e) {
         $pdo->rollBack();
         $erreurs[] = "Erreur lors de l'enregistrement du retour.";
-        erreur(500  , $e->getMessage());
+        erreur(500, $e->getMessage());
     }
 
 }
