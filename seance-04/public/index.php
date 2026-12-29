@@ -6,5 +6,5 @@ require RACINE . '/app/helpers.php';
 use App\Core\Request;
 use App\Core\Router;
 
-$routeur = new Router(require RACINE . '/config/routes.php');
-$routeur->repartir(new \App\Models\Equipement());
+$routeur = new Router(RACINE . '/config/routes.php');
+$routeur->repartir(new Request());

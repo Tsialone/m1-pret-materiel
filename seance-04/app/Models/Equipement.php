@@ -46,7 +46,7 @@ class Equipement
         return is_array($result);
     }
 
-    public function disponibles(): array
+    public static function disponibles(): array
     {
         $query = "
          SELECT
@@ -62,9 +62,10 @@ class Equipement
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function tous(string $recherche = ""): array
+    public static function tous(string $recherche = "" , string $status = ""): array
     {
         $recherche = trim($recherche);
+        $status = trim($status);
         $query = "
          SELECT
                 * 
@@ -72,11 +73,14 @@ class Equipement
                 equipements as eq
             WHERE 
                 ( :recherche IS  NULL OR eq.designation LIKE :recherche)
+            AND
+                ( :status IS  NULL OR eq.etat LIKE :status)
             ORDER BY eq.reference asc
         ";
         $stmt = Database::connexion()->prepare(Database::cleanQuery($query));
         $stmt->execute([
-            ':recherche' => $recherche !== "" ? "%$recherche%" : null
+            ':recherche' => $recherche !== "" ? "%$recherche%" : null,
+            ':status' => $status !== "" ? "%$status%" : null
         ]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

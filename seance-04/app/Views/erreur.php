@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__  . "/../helpers.php";
 $code = isset($data['code']) ? (int) $data['code'] : 500;
 $message = isset($data['message']) && $data['message'] !== ''
     ? (string) $data['message']
