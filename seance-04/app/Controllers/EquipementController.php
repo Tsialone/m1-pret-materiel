@@ -7,6 +7,10 @@ use App\Models\Pret;
 
 class  EquipementController extends \App\Controllers\Contoller
 {
+    public function getAll(): void
+    {
+        echo $this->json("Liste des Equipements"  , Equipement::tous());
+    }
     public function detail($id)
     {
         if ($id > 0) {

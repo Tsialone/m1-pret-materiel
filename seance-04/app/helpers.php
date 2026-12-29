@@ -1,4 +1,25 @@
 <?php
+function flash_message(string $message, string $type = 'error'): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $validType = match ($type) {
+        'success' => 'success',
+        default   => 'error',
+    };
+    $_SESSION['flash_message'] = [
+        'message' => $message,
+        'type'    => $validType,
+    ];
+}
+/**
+ * @throws DateMalformedStringException
+ */
+function parseDate($date): DateTimeImmutable
+{
+    return new DateTimeImmutable ($date);
+}
 function display_flash_message(): void
 {
     if (session_status() === PHP_SESSION_NONE) {

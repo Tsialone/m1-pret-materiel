@@ -49,7 +49,10 @@ class  PretController extends \App\Controllers\Contoller
             $this->rediriger('/equipements/' . $data['equipement_id']);
         } catch (\Exception $e) {
 //            $this->erreur(500, $e->getMessage());
+            print ($e->getTraceAsString());
             flash_message($e->getMessage());
+            $this->rediriger('/prets/nouveau');
+
         }
     }
 }

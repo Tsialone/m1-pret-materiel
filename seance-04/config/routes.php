@@ -5,6 +5,8 @@ use App\Controllers\EquipementController;
 use App\Controllers\PretController;
 
 return [
+    ['GET', '#^/api/equipements$#', [EquipementController::class, 'getAll']],
+
     ['GET', '#^/$#', [AccueilController::class, 'index']],
 
     ['GET', '#^/equipements$#', [EquipementController::class, 'liste']],

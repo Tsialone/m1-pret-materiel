@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+
 use App\Core\Database;
 use Exception;
+use InvalidArgumentException;
 use PDO;
 
 class  Pret
@@ -11,6 +13,16 @@ class  Pret
 
     public function __construct()
     {
+    }
+
+    public static function dateDiffMoinsDe($dateDebut, $dateFin, $nbrJour = 14): bool
+    {
+        $dateDebut = parseDate($dateDebut);
+        $dateFin = parseDate($dateFin);
+        if ($dateDebut->diff($dateFin)->days > $nbrJour) {
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -57,7 +69,8 @@ class  Pret
         $equipement_id = (int)($valeurs['equipement_id'] ?? 0);
         $remarques = trim($_POST['remarques'] ?? '');
 
-
+       $moinsDe14Jour =  self::dateDiffMoinsDe($date_sortie, $date_retour);
+        if (!$moinsDe14Jour) throw  new InvalidArgumentException("Moins de 14 jours sont incorrectes.");
         $con = Database::connexion();
         try {
             $con->beginTransaction();
@@ -78,6 +91,7 @@ class  Pret
             return $stmt->fetch();
         } catch (\Exception $e) {
             $con->rollBack();
+
             throw  $e;
         }
     }
