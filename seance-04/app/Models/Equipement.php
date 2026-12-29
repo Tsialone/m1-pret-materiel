@@ -10,7 +10,8 @@ class Equipement
     public static final array $EQUIPEMENTS_STATUS = [
         'Disponible',
     ];
-    public function decompte() : array
+
+    public function decompte(): array
     {
         $query = "
             SELECT
@@ -24,6 +25,7 @@ class Equipement
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
     public function estDisponible(int $id): bool
     {
         $query = "
@@ -60,20 +62,22 @@ class Equipement
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function tous(string $recherche): array
+    public static function tous(string $recherche = ""): array
     {
-        $recherche = $recherche !== "" ?: null;
+        $recherche = trim($recherche);
         $query = "
          SELECT
                 * 
             FROM 
                 equipements as eq
             WHERE 
-                ( :recherche IS NOT NULL AND eq.designation LIKE :recherche)
+                ( :recherche IS  NULL OR eq.designation LIKE :recherche)
             ORDER BY eq.reference asc
         ";
         $stmt = Database::connexion()->prepare(Database::cleanQuery($query));
-        $stmt->execute([':recherche' => $recherche]);
+        $stmt->execute([
+            ':recherche' => $recherche !== "" ? "%$recherche%" : null
+        ]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
