@@ -10,6 +10,12 @@
     <option name="highlightLevel" value="WARNING" />
     <option name="transferred" value="true" />
   </component>
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/seance-05/vendor/flightphp/core" />
+      <path value="$PROJECT_DIR$/seance-05/vendor/composer" />
+    </include_path>
+  </component>
   <component name="PhpInterpreters">
     <interpreters>
       <interpreter id="735a230e-db8f-4cc0-b1c0-f3eb20425be1" name="Ubuntu" home="\\wsl$\Ubuntu/usr/bin/php8.5" auto="false" debugger_id="php.debugger.XDebug">
