@@ -9,24 +9,29 @@ class  EquipementController
 {
     public function getAll(): void
     {
-        echo $this->json("Liste des Equipements"  , Equipement::tous());
+        $equipements = Equipement::tous();
+        $code = 200;
         \Flight::json(
             [
-                'data' =>  Equipement::tous(),
-                'code' => 200,
-                'message' => 'Liste des Equipements'
-            ]
+                'data' => $equipements,
+                'message' => 'Liste des Equipements',
+                "code" =>$code
+            ],
+            $code,
         );
     }
     public function getById($id): void
     {
-        echo $this->json("Liste des Equipements"  , Equipement::tous());
+        $equipement = Equipement::trouver($id);
+        $code = $equipement ? 200 : 404;
+        $message = $code === 200 ? "Equipements " . $equipement['designation']  : "Equipement introuvable";
         \Flight::json(
             [
                 'data' =>  Equipement::trouver($id),
-                'code' => 200,
-                'message' => 'Equipement'
-            ]
+                'message' => $message,
+                "code" =>$code
+            ],
+            $code,
         );
     }
     public function detail($id)
