@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003232 |
 | **Nom et prénom** | TSIALONINA Herin'Iavo Fitahiana |
 | **Date** | 30/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h30 |
 | **Dépôt public** | https://github.com/Tsialone/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | modif journal |
 | **Système et version de Composer et PHP** | Ubuntu 26 / PHP 8.5.4 |
 
 ---
@@ -204,34 +204,34 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Flight et ses méthodes (`route()`, `render()`, `redirect()`, `json()`, `request()`, `map()`)
+- **Une notion encore floue** : Sans
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : Sans
+- **Part du travail assistée par l'IA** (estimation en %) : 60 %
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1. Docker installé et opérationnel
+  2. `Docker version 29.10.1, build c48360f`
+  3. Prêt pour la séance 6
+- **Question à poser en début de séance 6** : Sans
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | x |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | x |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | x |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | x |
+| Comparer code maison et framework | ☐ | ☐ | ☐ | x |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
