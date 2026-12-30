@@ -13,7 +13,7 @@ class  EquipementController
 //    }
     public function detail($id)
     {
-        if ($id > 0) {
+        if ( (int) $id > 0) {
             $equipement = Equipement::trouver($id);
             if ($equipement == null) {
                 erreur(404, "Équipement introuvable");
@@ -37,10 +37,11 @@ class  EquipementController
         }
     }
 
-    public function liste($id): void
+    public function liste(): void
     {
-        $q = trim($_GET['q'] ?? '');
-        $status = $_GET['status'] ?? '';
+        $query = \Flight::request()->query;
+        $q = trim($query['q'] ?? '');
+        $status = $query['status'] ?? '';
 
         $badgesEtat = [
             'Disponible' => 'bg-success',

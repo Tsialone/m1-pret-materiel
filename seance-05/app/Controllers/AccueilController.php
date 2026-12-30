@@ -5,6 +5,8 @@ class AccueilController
 {
     public function index(): void
     {
-        echo "hello world";
+      vue (
+          'accueil',
+      );
     }
 }

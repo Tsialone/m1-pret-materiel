@@ -106,7 +106,7 @@ $dernierPretId = (int) $prets[0]['id'];
 $rendu = Pret::rendre($dernierPretId);
 $apresRetour = Equipement::trouver($idDispo);
 verifier(
-    $rendu === true && is_array($apresRetour) && $apresRetour['etat'] === 'Disponible',
+    $rendu !== null && is_array($apresRetour) && $apresRetour['etat'] === 'Disponible',
     "Pret::rendre($dernierPretId) remet l'équipement $idDispo à l'état « Disponible »"
 );
 

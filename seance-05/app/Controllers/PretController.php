@@ -6,18 +6,18 @@ namespace App\Controllers;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class  PretController extends \App\Controllers\Contoller
+class  PretController
 {
-    public function __construct()
-    {
-    }
+//    public function __construct()
+//    {
+//    }
 
     public function retour($id): void
     {
         try {
-            Pret::rendre($id);
-            $this->rediriger(
-                '/equipements/'.$id,
+            $equipementId = Pret::rendre($id);
+            rediriger(
+                '/equipements/' . $equipementId,
             );
         } catch (\Exception $e) {
             flash_message($e->getMessage());
@@ -26,10 +26,19 @@ class  PretController extends \App\Controllers\Contoller
 
     public function formulaire(): void
     {
-        $this->vue(
+        $data = [
+            'nom' => 'test',
+            'email' => 'test@gmail.com',
+            'equipement_id' => 0,
+            'date_sortie' => '',
+            'date_retour' => '',
+            'remarques' => '',
+        ];
+        vue(
             'formulaire',
             [
                 'equipements' => Equipement::disponibles(),
+                ...$data
             ]
         );
     }
@@ -37,21 +46,22 @@ class  PretController extends \App\Controllers\Contoller
     public function enregistrer(): void
     {
         try {
+            $post = Flight::request()->data;
             $data = [
-                'nom' => trim($_POST['nom_emprunteur'] ?? ''),
-                'email' => trim($_POST['email'] ?? ''),
-                'equipement_id' => (int)($_POST['equipement'] ?? 0),
-                'date_sortie' => trim($_POST['date_sortie'] ?? ''),
-                'date_retour' => trim($_POST['date_retour'] ?? ''),
-                'remarques' => trim($_POST['remarques'] ?? ''),
+                'nom' => trim($post['nom_emprunteur'] ?? ''),
+                'email' => trim($post['email'] ?? ''),
+                'equipement_id' => (int)($post['equipement'] ?? 0),
+                'date_sortie' => trim($post['date_sortie'] ?? ''),
+                'date_retour' => trim($post['date_retour'] ?? ''),
+                'remarques' => trim($post['remarques'] ?? ''),
             ];
             Pret::enregistrer($data);
-            $this->rediriger('/equipements/' . $data['equipement_id']);
+            rediriger('/equipements/' . $data['equipement_id']);
         } catch (\Exception $e) {
-//            $this->erreur(500, $e->getMessage());
+//            erreur(500, $e->getMessage());
             print ($e->getTraceAsString());
             flash_message($e->getMessage());
-            $this->rediriger('/prets/nouveau');
+            rediriger('/prets/nouveau');
 
         }
     }

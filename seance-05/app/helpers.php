@@ -1,7 +1,7 @@
 <?php
 function erreur($code, $message): void
 {
-    http_response_code($code);
+//    http_response_code($code);
     vue('erreur', ['code' => $code, 'message' => $message]);
 }
 
@@ -10,14 +10,17 @@ function vue($gabarit, $donnees = [], ?string $titre = null): void
     $file = __DIR__ . '/Views/' . $gabarit . '.php';
     if (is_file($file)) {
         ob_start();
-        extract(['data' => $donnees]);
+        $data = is_array($donnees) ? $donnees : [];
+        extract($data);
         require $file;
         $contenu = ob_get_clean();
-        extract([
-            'titre' => $titre,
-            'contenu' => $contenu,
-        ]);
-        require_once __DIR__ . '/Views/layout.php';
+        Flight::render(
+            "layout.php",
+            [
+                'titre' => $titre,
+                'contenu' => $contenu,
+            ]
+        );
     } else {
         erreur(404, "Page introuvable");
     }
@@ -70,12 +73,12 @@ function display_flash_message(): void
     HTML;
 }
 
-function e(?string $texte): string
+function e(?string $texte = null): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
 function rediriger($url): void
 {
-    header("Location: $url");
+    Flight::redirect($url);
 }

@@ -28,7 +28,7 @@ class  Pret
     /**
      * @throws Exception
      */
-    public static function rendre($id): bool
+    public static function rendre($id): int|null
     {
         $con = Database::connexion();
         try {
@@ -44,7 +44,7 @@ class  Pret
                     $stmt = $con->prepare("UPDATE prets SET date_retour_effective = datetime('now', 'localtime') WHERE id = ?");
                     $stmt->execute([$id]);
                     $con->commit();
-                    return true;
+                    return $pret['equipement_id'];
                 } else {
                     throw new \InvalidArgumentException("Prêts introuvable.");
                 }
@@ -53,7 +53,7 @@ class  Pret
             $con->rollBack();
             throw $e;
         }
-        return false;
+        return null;
     }
 
     /**
