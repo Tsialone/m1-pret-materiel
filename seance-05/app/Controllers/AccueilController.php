@@ -1,12 +1,10 @@
 <?php
 
 namespace App\Controllers;
-class AccueilController extends Contoller
+class AccueilController
 {
     public function index(): void
     {
-        $this->vue(
-            'accueil'
-        );
+        echo "hello world";
     }
 }

@@ -5,18 +5,18 @@ namespace App\Controllers;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class  EquipementController extends \App\Controllers\Contoller
+class  EquipementController
 {
-    public function getAll(): void
-    {
-        echo $this->json("Liste des Equipements"  , Equipement::tous());
-    }
+//    public function getAll(): void
+//    {
+//        echo $this->json("Liste des Equipements"  , Equipement::tous());
+//    }
     public function detail($id)
     {
         if ($id > 0) {
             $equipement = Equipement::trouver($id);
             if ($equipement == null) {
-                $this->erreur(404, "Équipement introuvable");
+                erreur(404, "Équipement introuvable");
             }
             $prets = Pret::deEquipement($id);
             $badgesEtat = [
@@ -24,21 +24,20 @@ class  EquipementController extends \App\Controllers\Contoller
                 'Prêté' => 'bg-warning',
                 'En panne' => 'bg-danger',
             ];
-            $this->vue(
+            vue(
                 'detail',
                 [
                     'equipement' => $equipement,
                     'badgesEtat' => $badgesEtat,
                     'last_pret_id' => empty($prets) ? null : $prets[0]['id'],
                     'prets' =>  $prets,
-
                 ]
 
             );
         }
     }
 
-    public function liste(): void
+    public function liste($id): void
     {
         $q = trim($_GET['q'] ?? '');
         $status = $_GET['status'] ?? '';
@@ -50,7 +49,7 @@ class  EquipementController extends \App\Controllers\Contoller
         ];
         $pageActive = 'liste';
 
-        $this->vue(
+        vue(
             'liste',
             [
                 'equipements' => Equipement::tous($q, $status),

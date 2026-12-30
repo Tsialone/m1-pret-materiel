@@ -1,4 +1,28 @@
 <?php
+function erreur($code, $message): void
+{
+    http_response_code($code);
+    vue('erreur', ['code' => $code, 'message' => $message]);
+}
+
+function vue($gabarit, $donnees = [], ?string $titre = null): void
+{
+    $file = __DIR__ . '/Views/' . $gabarit . '.php';
+    if (is_file($file)) {
+        ob_start();
+        extract(['data' => $donnees]);
+        require $file;
+        $contenu = ob_get_clean();
+        extract([
+            'titre' => $titre,
+            'contenu' => $contenu,
+        ]);
+        require_once __DIR__ . '/Views/layout.php';
+    } else {
+        erreur(404, "Page introuvable");
+    }
+}
+
 function flash_message(string $message, string $type = 'error'): void
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -6,13 +30,14 @@ function flash_message(string $message, string $type = 'error'): void
     }
     $validType = match ($type) {
         'success' => 'success',
-        default   => 'error',
+        default => 'error',
     };
     $_SESSION['flash_message'] = [
         'message' => $message,
-        'type'    => $validType,
+        'type' => $validType,
     ];
 }
+
 /**
  * @throws DateMalformedStringException
  */
@@ -20,6 +45,7 @@ function parseDate($date): DateTimeImmutable
 {
     return new DateTimeImmutable ($date);
 }
+
 function display_flash_message(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -43,7 +69,13 @@ function display_flash_message(): void
     </div>
     HTML;
 }
+
 function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function rediriger($url): void
+{
+    header("Location: $url");
 }
