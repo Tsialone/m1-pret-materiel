@@ -4,6 +4,10 @@ use App\Controllers\AccueilController;
 use App\Controllers\EquipementController;
 use App\Controllers\PretController;
 
+Flight::route('GET /api/equipements', [EquipementController::class, 'getAll']);
+Flight::route('GET /api/equipements/@id:[0-9]+', [EquipementController::class, 'getById']);
+
+
 
 Flight::route('GET /', [AccueilController::class, 'index']);
 

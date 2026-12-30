@@ -7,10 +7,28 @@ use App\Models\Pret;
 
 class  EquipementController
 {
-//    public function getAll(): void
-//    {
-//        echo $this->json("Liste des Equipements"  , Equipement::tous());
-//    }
+    public function getAll(): void
+    {
+        echo $this->json("Liste des Equipements"  , Equipement::tous());
+        \Flight::json(
+            [
+                'data' =>  Equipement::tous(),
+                'code' => 200,
+                'message' => 'Liste des Equipements'
+            ]
+        );
+    }
+    public function getById($id): void
+    {
+        echo $this->json("Liste des Equipements"  , Equipement::tous());
+        \Flight::json(
+            [
+                'data' =>  Equipement::trouver($id),
+                'code' => 200,
+                'message' => 'Equipement'
+            ]
+        );
+    }
     public function detail($id)
     {
         if ( (int) $id > 0) {
